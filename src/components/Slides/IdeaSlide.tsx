@@ -55,7 +55,6 @@ export default function IdeaSlide() {
           
           <div className="absolute bottom-6 right-6 text-right">
             <span className="font-mono text-[10px] tracking-widest text-paradise-beige/60 uppercase">SERVED AT PARADISE</span>
-            <p className="font-serif text-lg text-paradise-milk italic">86.5+ SCA Score</p>
           </div>
         </div>
       </div>

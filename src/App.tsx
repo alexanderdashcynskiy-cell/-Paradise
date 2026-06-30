@@ -11,6 +11,7 @@ import JourneySlide from './components/Slides/JourneySlide';
 import AtlasSlide from './components/Slides/AtlasSlide';
 import CountrySlide from './components/Slides/CountrySlide';
 import DrinkSlide from './components/Slides/DrinkSlide';
+import UpsellSlide from './components/Slides/UpsellSlide';
 import PassportSlide from './components/Slides/PassportSlide';
 import StoriesSlide from './components/Slides/StoriesSlide';
 import FinalSlide from './components/Slides/FinalSlide';
@@ -18,19 +19,20 @@ import FinalSlide from './components/Slides/FinalSlide';
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const TOTAL_SLIDES = 10;
+  const TOTAL_SLIDES = 11;
 
   const SLIDE_TITLES = [
     "Обложка",
-    "Проблема бренда",
-    "Идея проекта",
-    "Путь пользователя",
-    "Интерактивный Атлас",
-    "Ценность страны",
-    "Увеличение чека",
-    "Кофейный Паспорт",
-    "Медиа-Истории",
-    "Финальный Оффер"
+    "Проблема: Разрыв цифрового опыта",
+    "Идея: Интерактивный глянец",
+    "Путь гостя: 3 простых шага",
+    "Путь 1: Атлас зерна — Детально",
+    "Карточка страны в телефоне",
+    "Путь 2: Авторские напитки — Детально",
+    "Единая корзина и Умный Апселл",
+    "Геймификация лояльности",
+    "Медиа в кармане и Умная погода",
+    "Финал и Призыв к действию"
   ];
 
   const handleNext = () => {
@@ -44,17 +46,18 @@ export default function App() {
   // Render correct slide based on index
   const renderSlide = () => {
     switch (currentSlide) {
-      case 0: return <CoverSlide />;
+      case 0: return <CoverSlide onSelectPath={(index) => setCurrentSlide(index)} />;
       case 1: return <ProblemSlide />;
       case 2: return <IdeaSlide />;
       case 3: return <JourneySlide />;
       case 4: return <AtlasSlide />;
       case 5: return <CountrySlide />;
       case 6: return <DrinkSlide />;
-      case 7: return <PassportSlide />;
-      case 8: return <StoriesSlide />;
-      case 9: return <FinalSlide />;
-      default: return <CoverSlide />;
+      case 7: return <UpsellSlide />;
+      case 8: return <PassportSlide />;
+      case 9: return <StoriesSlide />;
+      case 10: return <FinalSlide />;
+      default: return <CoverSlide onSelectPath={(index) => setCurrentSlide(index)} />;
     }
   };
 
@@ -116,36 +119,16 @@ export default function App() {
       </main>
 
       {/* Slide Index Bar & Bottom Navigator */}
-      <footer className="border-t border-paradise-milk/5 pt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <footer className="border-t border-paradise-milk/5 pt-4 flex justify-center items-center text-center">
         
-        {/* Slide Selector Indicators */}
-        <div className="flex gap-1.5 flex-wrap justify-center">
-          {Array.from({ length: TOTAL_SLIDES }).map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => {
-                setCurrentSlide(idx);
-              }}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                currentSlide === idx 
-                  ? 'w-8 bg-paradise-ochre' 
-                  : 'w-2 bg-paradise-milk/15 hover:bg-paradise-milk/40'
-              }`}
-              title={SLIDE_TITLES[idx]}
-            />
-          ))}
-        </div>
-
         {/* Controls and Label */}
-        <div className="flex items-center gap-4">
-          <div className="text-right">
-            <span className="font-mono text-[9px] text-paradise-muted uppercase tracking-wider block">
-              Смахните (свайп) для переключения
-            </span>
-            <span className="font-serif text-sm italic text-paradise-beige">
-              {currentSlide + 1} из {TOTAL_SLIDES}: {SLIDE_TITLES[currentSlide]}
-            </span>
-          </div>
+        <div className="space-y-1">
+          <span className="font-mono text-[9px] text-paradise-muted uppercase tracking-wider block">
+            Смахните (свайп) для переключения
+          </span>
+          <span className="font-serif text-sm italic text-paradise-beige block">
+            {currentSlide + 1} из {TOTAL_SLIDES}: {SLIDE_TITLES[currentSlide]}
+          </span>
         </div>
 
       </footer>
