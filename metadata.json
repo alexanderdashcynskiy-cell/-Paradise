@@ -1,0 +1,6 @@
+{
+  "name": "Paradise Coffee Atlas",
+  "description": "Интерактивная презентация-журнал для кофейни Paradise: как оживить историю зерна в телефоне гостя.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
